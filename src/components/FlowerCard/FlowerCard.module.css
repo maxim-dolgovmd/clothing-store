@@ -1,0 +1,79 @@
+.flower-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.flower-image-block {
+  position: relative;
+  width: 100%;
+  height: 265px;
+  border-radius: 16px;
+}
+
+.flower-image {
+  border-radius: 16px;
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.status {
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 13px;
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+}
+
+.status--ok {
+  color: var(--accent);
+  background-color: var(--status-ok-bg);
+}
+
+.status--no {
+  color: var(--text-h);
+  background-color: var(--status-no-bg);
+}
+
+.flower-card__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.flower-card__head h3 {
+  margin: 0;
+  color: var(--text-h);
+  font-size: 21px;
+}
+
+.flower-card__category {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--social-bg);
+  font-size: 13px;
+}
+
+.flower-card__description {
+  min-height: 45px;
+}
+
+.flower-card__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-h);
+}
+
+.flower-card__actions {
+  display: flex;
+  gap: 8px;
+}

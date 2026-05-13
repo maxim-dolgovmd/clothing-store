@@ -1,0 +1,21 @@
+.container {
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.container-xl {
+  max-width: 1366px;
+}
+
+.container-l {
+  max-width: 1280px;
+}
+
+.container-m {
+  max-width: 1024px;
+}
+
+.container-s {
+  max-width: 768px;
+}

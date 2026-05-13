@@ -1,11 +1,16 @@
 import { useEffect, useState, type FormEvent } from "react";
-import type { Flower, FlowerCategory, FlowerFormValues } from "../types/flower";
+import styles from "./FlowerForm.module.css";
+import type {
+  Flower,
+  FlowerCategory,
+  FlowerFormValues,
+} from "../../types/flower";
 
 type FlowerFormProps = {
   categories: FlowerCategory[];
   initialValues: Flower | null;
   onSubmit: (values: FlowerFormValues) => void;
-  onCancelEdit: () => void;
+  onCancel: () => void;
 };
 
 const emptyValues: FlowerFormValues = {
@@ -15,13 +20,14 @@ const emptyValues: FlowerFormValues = {
   category: "Букет",
   inStock: true,
   description: "",
+  image: "",
 };
 
 export function FlowerForm({
   categories,
   initialValues,
   onSubmit,
-  onCancelEdit,
+  onCancel,
 }: FlowerFormProps) {
   const [values, setValues] = useState<FlowerFormValues>(emptyValues);
 
@@ -35,6 +41,7 @@ export function FlowerForm({
         category: initialValues.category,
         inStock: initialValues.inStock,
         description: initialValues.description,
+        image: initialValues.image,
       });
       return;
     }
@@ -73,12 +80,12 @@ export function FlowerForm({
   };
 
   return (
-    <section className="form-card">
-      <h2>
+    <section className={styles["form-card"]}>
+      <h2 className={styles["form-title"]}>
         {initialValues ? "Редактирование цветка" : "Добавить новый цветок"}
       </h2>
 
-      <form className="flower-form" onSubmit={handleSubmit}>
+      <form className={styles["flower-form"]} onSubmit={handleSubmit}>
         <input
           className="input"
           type="text"
@@ -121,7 +128,7 @@ export function FlowerForm({
         </select>
 
         <textarea
-          className="input textarea"
+          className={`input ${styles["textarea"]}`}
           placeholder="Описание"
           value={values.description}
           onChange={(event) => handleChange("description", event.target.value)}
@@ -136,23 +143,21 @@ export function FlowerForm({
           В наличии
         </label>
 
-        <div className="form-actions">
+        <div className={styles["form-actions"]}>
           <button type="submit" className="btn">
             {initialValues ? "Сохранить изменения" : "Добавить"}
           </button>
 
-          {initialValues && (
-            <button
-              type="button"
-              className="btn btn--secondary"
-              onClick={() => {
-                onCancelEdit();
-                setValues(emptyValues);
-              }}
-            >
-              Отмена
-            </button>
-          )}
+          <button
+            type="button"
+            className="btn btn--secondary"
+            onClick={() => {
+              onCancel();
+              setValues(emptyValues);
+            }}
+          >
+            Отмена
+          </button>
         </div>
       </form>
     </section>

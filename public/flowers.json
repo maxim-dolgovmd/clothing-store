@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "name": "Роза Эквадор",
+    "color": "Красный",
+    "price": 3200,
+    "category": "Букет",
+    "inStock": true,
+    "description": "Классический букет из 15 роз.",
+    "image": "https://loremflickr.com/600/400/bouquet,flowers?lock=1"
+  },
+  {
+    "id": 2,
+    "name": "Орхидея Фаленопсис",
+    "color": "Белый",
+    "price": 2900,
+    "category": "Комнатный",
+    "inStock": true,
+    "description": "Неприхотливый комнатный цветок в кашпо.",
+    "image": "https://loremflickr.com/600/400/bouquet,flowers?lock=2"
+  },
+  {
+    "id": 3,
+    "name": "Лаванда садовая",
+    "color": "Фиолетовый",
+    "price": 950,
+    "category": "Садовый",
+    "inStock": false,
+    "description": "Ароматный многолетник для дачи.",
+    "image": "https://loremflickr.com/600/400/bouquet,flowers?lock=3"
+  },
+  {
+    "id": 4,
+    "name": "Тюльпан Принц",
+    "color": "Жёлтый",
+    "price": 180,
+    "category": "Букет",
+    "inStock": true,
+    "description": "Свежие тюльпаны прямой поставки.",
+    "image": "https://loremflickr.com/600/400/bouquet,flowers?lock=4"
+  },
+  {
+    "id": 5,
+    "name": "Пион Сара Бернар",
+    "color": "Жёлтый",
+    "price": 650,
+    "category": "Букет",
+    "inStock": true,
+    "description": "Махровый пион с насыщенным ароматом.",
+    "image": "https://loremflickr.com/600/400/bouquet,flowers?lock=5"
+  },
+  {
+    "id": 6,
+    "name": "Гортензия крупнолистная",
+    "color": "Жёлтый",
+    "price": 1400,
+    "category": "Садовый",
+    "inStock": true,
+    "description": "Кустарник с шарообразными соцветиями.",
+    "image": "https://loremflickr.com/600/400/bouquet,flowers?lock=6"
+  },
+  {
+    "id": 7,
+    "name": "Подсолнух декоративный",
+    "color": "Жёлтый",
+    "price": 220,
+    "category": "Букет",
+    "inStock": true,
+    "description": "Солнечный акцент в любом букете.",
+    "image": "https://loremflickr.com/600/400/bouquet,flowers?lock=13"
+  },
+  {
+    "id": 8,
+    "name": "Кактус Эхинопсис",
+    "color": "Фиолетовый",
+    "price": 690,
+    "category": "Комнатный",
+    "inStock": false,
+    "description": "Цветущий суккулент в керамическом горшке.",
+    "image": "https://loremflickr.com/600/400/bouquet,flowers?lock=15"
+  }
+]

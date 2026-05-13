@@ -1,0 +1,36 @@
+.header-wrapper {
+  display: flex;
+  width: 100%;
+  padding: 16px 0px;
+  background-color: var(--accent-bg);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-box {
+  display: flex;
+  padding: 0px 16px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.header-icon {
+  background-color: var(--accent);
+  border-radius: 100%;
+  color: var(--on-accent);
+  padding: 8px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}

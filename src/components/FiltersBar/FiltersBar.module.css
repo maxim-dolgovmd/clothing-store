@@ -1,0 +1,12 @@
+.filters-bar {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+@media (max-width: 1024px) {
+  .filters-bar {
+    grid-template-columns: 1fr;
+  }
+}

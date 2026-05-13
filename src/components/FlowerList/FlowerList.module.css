@@ -1,0 +1,17 @@
+.flowers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.empty-message {
+  padding: 16px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}
+
+@media (max-width: 1024px) {
+  .flowers-grid {
+    grid-template-columns: 1fr;
+  }
+}

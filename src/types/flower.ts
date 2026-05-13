@@ -8,6 +8,7 @@ export type Flower = {
   category: FlowerCategory;
   inStock: boolean;
   description: string;
+  image: string;
 };
 
 export type FlowerFormValues = Omit<Flower, "id">;

@@ -1,4 +1,5 @@
-import type { FlowerCategory } from "../types/flower";
+import styles from "./FiltersBar.module.css";
+import type { FlowerCategory } from "../../types/flower";
 
 type FiltersBarProps = {
   searchTerm: string;
@@ -20,7 +21,7 @@ export function FiltersBar({
   onOnlyInStockChange,
 }: FiltersBarProps) {
   return (
-    <section className="filters-bar">
+    <section className={styles["filters-bar"]}>
       <input
         className="input"
         type="text"

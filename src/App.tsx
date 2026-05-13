@@ -1,124 +1,84 @@
-import { useEffect, useMemo, useState } from "react";
-import { FiltersBar } from "./components/FiltersBar.tsx";
-import { FlowerForm } from "./components/FlowerForm.tsx";
-import { FlowerList } from "./components/FlowerList.tsx";
-import type { Flower, FlowerFormValues, FlowerCategory } from "./types/flower";
+import { useEffect, useState } from "react";
+import { Outlet } from "react-router-dom";
+import type { Flower, FlowerFormValues } from "./types/flower";
 import "./App.css";
-import { initialFlowers } from "./consts/flowers.const.ts";
+import { Header } from "./components/Header/Header.tsx";
+import { Container } from "./components/Container/Container.tsx";
+import { ThemeProvider } from "./components/ThemeContext/ThemeContext.tsx";
 
-const categories: FlowerCategory[] = ["Букет", "Комнатный", "Садовый"];
-const FLOWERS_STORAGE_KEY = "flower-shop-items";
-
-const loadFlowersFromStorage = (): Flower[] => {
-  try {
-    const rawData = localStorage.getItem(FLOWERS_STORAGE_KEY);
-    if (!rawData) {
-      return initialFlowers;
-    }
-
-    const parsedData: unknown = JSON.parse(rawData);
-    if (!Array.isArray(parsedData)) {
-      return initialFlowers;
-    }
-
-    return parsedData as Flower[];
-  } catch {
-    return initialFlowers;
-  }
+export type LayoutContext = {
+  flowers: Flower[];
+  isLoading: boolean;
+  addFlower: (values: FlowerFormValues) => void;
+  updateFlower: (id: number, values: FlowerFormValues) => void;
+  deleteFlower: (id: number) => void;
 };
 
 function App() {
-  const [flowers, setFlowers] = useState<Flower[]>(loadFlowersFromStorage);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<
-    "Все" | FlowerCategory
-  >("Все");
-  const [onlyInStock, setOnlyInStock] = useState(false);
-  const [editingFlowerId, setEditingFlowerId] = useState<number | null>(null);
+  const [flowers, setFlowers] = useState<Flower[]>([]);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   useEffect(() => {
-    localStorage.setItem(FLOWERS_STORAGE_KEY, JSON.stringify(flowers));
-  }, [flowers]);
+    const controller = new AbortController();
 
-  const flowerToEdit = useMemo(
-    () => flowers.find((flower) => flower.id === editingFlowerId) ?? null,
-    [editingFlowerId, flowers],
-  );
+    (async () => {
+      try {
+        setIsLoading(true);
+        const res = await fetch("/flowers.json", { signal: controller.signal });
+        if (!res.ok) return;
 
-  const filteredFlowers = useMemo(() => {
-    return flowers.filter((flower) => {
-      const matchesSearch =
-        flower.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        flower.description.toLowerCase().includes(searchTerm.toLowerCase());
+        const data: unknown = await res.json();
+        if (!Array.isArray(data)) return;
+        setFlowers(data as Flower[]);
+        setIsLoading(false);
+      } catch (error) {
+        setIsLoading(false);
+        if (error instanceof DOMException && error.name === "AbortError")
+          return;
+        console.error(error);
+      }
+    })();
 
-      const matchesCategory =
-        selectedCategory === "Все" || flower.category === selectedCategory;
+    return () => controller.abort();
+  }, []);
 
-      const matchesStock = !onlyInStock || flower.inStock;
-
-      return matchesSearch && matchesCategory && matchesStock;
-    });
-  }, [flowers, onlyInStock, searchTerm, selectedCategory]);
-
-  const handleSubmit = (values: FlowerFormValues) => {
-    if (editingFlowerId === null) {
-      const nextId =
-        flowers.length > 0
-          ? Math.max(...flowers.map((item) => item.id)) + 1
-          : 1;
-      setFlowers((prev) => [...prev, { ...values, id: nextId }]);
-      return;
-    }
-
-    setFlowers((prev) =>
-      prev.map((flower) =>
-        flower.id === editingFlowerId
-          ? { ...flower, ...values, id: editingFlowerId }
-          : flower,
-      ),
-    );
-    setEditingFlowerId(null);
+  const addFlower = (values: FlowerFormValues) => {
+    const nextId =
+      flowers.length > 0 ? Math.max(...flowers.map((item) => item.id)) + 1 : 1;
+    setFlowers((prev) => [...prev, { ...values, id: nextId }]);
   };
 
-  const handleDelete = (id: number) => {
+  const updateFlower = (id: number, values: FlowerFormValues) => {
+    setFlowers((prev) =>
+      prev.map((flower) =>
+        flower.id === id ? { ...flower, ...values, id } : flower,
+      ),
+    );
+  };
+
+  const deleteFlower = (id: number) => {
     setFlowers((prev) => prev.filter((flower) => flower.id !== id));
-    if (editingFlowerId === id) {
-      setEditingFlowerId(null);
-    }
+  };
+
+  const context: LayoutContext = {
+    flowers,
+    addFlower,
+    updateFlower,
+    deleteFlower,
+    isLoading,
   };
 
   return (
-    <main className="shop-page">
-      <header className="shop-header">
-        <h1 className="shop-title">Магазин цветов</h1>
-        <p className="shop-subtitle">
-          Добавляйте, редактируйте и удаляйте карточки цветов
-        </p>
-      </header>
-
-      <FlowerForm
-        categories={categories}
-        initialValues={flowerToEdit}
-        onCancelEdit={() => setEditingFlowerId(null)}
-        onSubmit={handleSubmit}
-      />
-
-      <FiltersBar
-        searchTerm={searchTerm}
-        selectedCategory={selectedCategory}
-        categories={categories}
-        onlyInStock={onlyInStock}
-        onSearchChange={setSearchTerm}
-        onCategoryChange={setSelectedCategory}
-        onOnlyInStockChange={setOnlyInStock}
-      />
-
-      <FlowerList
-        flowers={filteredFlowers}
-        onEdit={setEditingFlowerId}
-        onDelete={handleDelete}
-      />
-    </main>
+    <ThemeProvider>
+      <div className="shop-page">
+        <Header />
+        <main className="shop-content">
+          <Container>
+            <Outlet context={context} />
+          </Container>
+        </main>
+      </div>
+    </ThemeProvider>
   );
 }
 
